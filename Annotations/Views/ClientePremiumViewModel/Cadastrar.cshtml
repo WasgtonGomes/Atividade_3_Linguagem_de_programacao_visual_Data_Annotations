@@ -1,0 +1,94 @@
+﻿@model Annotations.Models.ClientePremiumViewModel
+
+@{
+    ViewData["Title"] = "Cadastro de Cliente Premium";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="card shadow-sm mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">Cadastro de Cliente Premium - Fintech</h4>
+            </div>
+            <div class="card-body">
+                <form asp-action="Cadastrar" method="post">
+                    
+                    @* Exibe sumário de validação caso haja erros *@
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                    @* Campo 1: Nome Completo *@
+                    <div class="mb-3">
+                        <label asp-for="NomeCompleto" class="form-label fw-bold"></label>
+                        <input asp-for="NomeCompleto" class="form-control" placeholder="Ex: Wandson Gomes" />
+                        <span asp-validation-for="NomeCompleto" class="text-danger small"></span>
+                    </div>
+
+                    @* Campo 2: Data de Nascimento *@
+                    <div class="mb-3">
+                        <label asp-for="DataNascimento" class="form-label fw-bold"></label>
+                        <input asp-for="DataNascimento" class="form-control" />
+                        <span asp-validation-for="DataNascimento" class="text-danger small"></span>
+                    </div>
+
+                    @* Campo 3: CPF *@
+                    <div class="mb-3">
+                        <label asp-for="Cpf" class="form-label fw-bold"></label>
+                        <input asp-for="Cpf" class="form-control" placeholder="000.000.000-00" />
+                        <span asp-validation-for="Cpf" class="text-danger small"></span>
+                    </div>
+
+                    @* Campo 4: Telefone Celular *@
+                    <div class="mb-3">
+                        <label asp-for="TelefoneCelular" class="form-label fw-bold"></label>
+                        <input asp-for="TelefoneCelular" class="form-control" placeholder="(69) 99999-9999" />
+                        <span asp-validation-for="TelefoneCelular" class="text-danger small"></span>
+                    </div>
+
+                    @* Campo 5: URL Perfil LinkedIn *@
+                    <div class="mb-3">
+                        <label asp-for="UrlPerfilLinkedIn" class="form-label fw-bold"></label>
+                        <input asp-for="UrlPerfilLinkedIn" class="form-control" placeholder="https://linkedin.com" />
+                        <span asp-validation-for="UrlPerfilLinkedIn" class="text-danger small"></span>
+                    </div>
+
+                    @* Campo 6: Renda Mensal *@
+                    <div class="mb-3">
+                        <label asp-for="RendaMensal" class="form-label fw-bold"></label>
+                        <input asp-for="RendaMensal" class="form-control" type="number" step="0.01" placeholder="3000.00" />
+                        <span asp-validation-for="RendaMensal" class="text-danger small"></span>
+                    </div>
+
+                    @* Campo 7: Número do Cartão de Crédito *@
+                    <div class="mb-3">
+                        <label asp-for="NumeroCartaoCredito" class="form-label fw-bold"></label>
+                        <input asp-for="NumeroCartaoCredito" class="form-control" placeholder="0000 0000 0000 0000" />
+                        <span asp-validation-for="NumeroCartaoCredito" class="text-danger small"></span>
+                    </div>
+
+                    @* Campo 8: Senha de Acesso *@
+                    <div class="mb-3">
+                        <label asp-for="SenhaAcesso" class="form-label fw-bold"></label>
+                        <input asp-for="SenhaAcesso" class="form-control" />
+                        <span asp-validation-for="SenhaAcesso" class="text-danger small"></span>
+                    </div>
+
+                    @* Campo 9: Confirmação da Senha *@
+                    <div class="mb-3">
+                        <label asp-for="ConfirmarSenhaAcesso" class="form-label fw-bold"></label>
+                        <input asp-for="ConfirmarSenhaAcesso" class="form-control" />
+                        <span asp-validation-for="ConfirmarSenhaAcesso" class="text-danger small"></span>
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-success">Salvar e Validar Cadastro</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @* Habilita a validação client-side para rodar as Regex e regras sem atualizar a página *@
+    @{ await Html.RenderPartialAsync("_ValidationScriptsPartial"); }
+}
