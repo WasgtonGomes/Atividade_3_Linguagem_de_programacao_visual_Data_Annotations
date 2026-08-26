@@ -1,0 +1,73 @@
+@model Annotations.Models.Aluno
+
+@{
+    ViewData["Title"] = "Cadastro de Aluno";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="card shadow-sm mt-4">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">Exemplo de Data Annotations - Cadastro</h4>
+            </div>
+            <div class="card-body">
+                <form asp-action="Cadastrar" method="post">
+                    
+                    @* Exibe sumário de validação caso haja erros *@
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                    @* Campo: Nome *@
+                    <div class="mb-3">
+                        <label asp-for="Nome" class="form-label fw-bold"></label>
+                        <input asp-for="Nome" class="form-control" placeholder="Ex: João da Silva" />
+                        <span asp-validation-for="Nome" class="text-danger small"></span>
+                    </div>
+
+                    @* Campo: E-mail *@
+                    <div class="mb-3">
+                        <label asp-for="Email" class="form-label fw-bold"></label>
+                        <input asp-for="Email" class="form-control" placeholder="exemplo@email.com" />
+                        <span asp-validation-for="Email" class="text-danger small"></span>
+                    </div>
+
+                    @* Campo: Idade *@
+                    <div class="mb-3">
+                        <label asp-for="Idade" class="form-label fw-bold"></label>
+                        <input asp-for="Idade" class="form-control" placeholder="Ex: 20" />
+                        <span asp-validation-for="Idade" class="text-danger small"></span>
+                    </div>
+
+                    @* Campo: Data de Matrícula *@
+                    <div class="mb-3">
+                        <label asp-for="DataMatricula" class="form-label fw-bold"></label>
+                        <input asp-for="DataMatricula" class="form-control" />
+                        <span asp-validation-for="DataMatricula" class="text-danger small"></span>
+                    </div>
+
+                    @* Campo: Senha *@
+                    <div class="mb-3">
+                        <label asp-for="Senha" class="form-label fw-bold"></label>
+                        <input asp-for="Senha" class="form-control" />
+                        <span asp-validation-for="Senha" class="text-danger small"></span>
+                    </div>
+
+                    @* Campo: Confirmação de Senha *@
+                    <div class="mb-3">
+                        <label asp-for="ConfirmarSenha" class="form-label fw-bold"></label>
+                        <input asp-for="ConfirmarSenha" class="form-control" />
+                        <span asp-validation-for="ConfirmarSenha" class="text-danger small"></span>
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary">Salvar e Validar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @* Habilita a validação client-side (jQuery Validation / Unobtrusive) *@
+    @{ await Html.RenderPartialAsync("_ValidationScriptsPartial"); }
+}
